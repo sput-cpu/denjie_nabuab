@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevating Protagonist — F&B Manager Presentation | Denjie M. Nabuab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#14110F',
+                        charcoal: '#1E1916',
+                        cardbg: 'rgba(34, 28, 24, 0.72)',
+                        brass: '#C89B54',
+                        brasslight: '#E0BA78',
+                        ivory: '#F5F0E8',
+                        mutedivory: '#B8AFA4',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Lounge Styling & Scrollbars */
+        body {
+            background-color: #14110F;
+            color: #F5F0E8;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .lounge-gradient {
+            background: radial-gradient(circle at 85% 15%, rgba(200, 155, 84, 0.12) 0%, rgba(20, 17, 15, 0) 45%),
+                        radial-gradient(circle at 10% 85%, rgba(200, 155, 84, 0.08) 0%, rgba(20, 17, 15, 0) 40%),
+                        linear-gradient(145deg, #14110F 0%, #1B1613 55%, #120F0D 100%);
+        }
+
+        .glass-card {
+            background: rgba(34, 28, 24, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(200, 155, 84, 0.22);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+        }
+
+        .glass-card-highlight {
+            background: linear-gradient(135deg, rgba(200, 155, 84, 0.14) 0%, rgba(34, 28, 24, 0.75) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(200, 155, 84, 0.45);
+            box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Slide Transition */
+        .slide {
+            display: none;
+            animation: slideFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #14110F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(200, 155, 84, 0.35);
+            border-radius: 9999px;
+        }
+
+        /* Print / Save PDF Styling */
+        @media print {
+            body {
+                background: #14110F !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                overflow: visible !important;
+            }
+            #top-toolbar, #bottom-controls, #speaker-drawer, #jump-modal {
+                display: none !important;
+            }
+            #deck-container {
+                height: auto !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            .slide {
+                display: flex !important;
+                page-break-after: always;
+                break-after: page;
+                min-height: 100vh !important;
+                height: 100vh !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brass selection:text-espresso">
+
+    <!-- Top Executive Toolbar -->
+    <header id="top-toolbar" class="w-full px-4 sm:px-8 py-3 border-b border-brass/20 bg-espresso/90 backdrop-blur-md flex items-center justify-between z-30">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brass/15 border border-brass/50 flex items-center justify-center text-brass font-serif font-bold text-lg">
+                P
+            </div>
+            <div>
+                <span class="font-serif tracking-wider text-sm sm:text-base font-semibold text-ivory uppercase">Protagonist</span>
+                <span class="hidden md:inline-block text-xs text-mutedivory ml-2 pl-2 border-l border-brass/30">F&B Manager Internal Pitch • Dec 15, 2026</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Quick Slide Jump Trigger -->
+            <button onclick="toggleJumpMenu()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-charcoal hover:bg-brass/20 text-ivory border border-brass/30 transition flex items-center gap-2" title="Jump to Slide">
+                <svg class="w-3.5 h-3.5 text-brass" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+                <span id="slide-counter-top" class="font-mono text-brasslight">01 / 10</span>
+            </button>
+
+            <!-- Toggle Speaker Notes -->
+            <button id="notes-toggle-btn" onclick="toggleNotes()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brass/15 hover:bg-brass/25 text-brasslight border border-brass/40 transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                <span class="hidden sm:inline">Speaker Notes</span>
+            </button>
+
+            <!-- Print / Save PDF -->
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-charcoal hover:bg-brass/20 text-mutedivory hover:text-ivory border border-brass/25 transition flex items-center gap-1.5" title="Print or Save as PDF">
+                <svg class="w-3.5 h-3.5 text-brass" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span class="hidden md:inline">Print / PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-charcoal">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-brass to-brasslight transition-all duration-300" style="width: 10%"></div>
+    </div>
+
+    <!-- Main Presentation Stage -->
+    <main id="deck-container" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-center">
+
+        <!-- =========================================================
+             SLIDE 4: YOUR VISION FOR PROTAGONIST — MAINTAINING & ELEVATING STANDARDS
+        ========================================================== -->
+        <section class="slide w-full min-h-[72vh] rounded-2xl lounge-gradient border border-brass/30 p-6 sm:p-10 lg:p-12 flex-col justify-between" data-title="Your Vision: Maintaining & Elevating Standards" data-time="1.4 min" data-notes="Starting with my Vision for Protagonist: to maintain and elevate our standards, I scale the discipline of the Protagonist Bar Bible into a unified F&B Playbook across FOH, Kitchen, and Bar—guided by 'Lead by Action,' 'Aiming for Perfection as a Habit,' 'Train Everyone Into One,' radical transparency, and putting Protagonist on the Philippine map through national competitions and supplier brand partnerships.">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brass">Your Vision for Protagonist • Part 1 of 2</span>
+                    <span class="text-xs text-mutedivory">Maintaining &amp; Elevating Standards</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">How I Envision Maintaining &amp; Elevating Protagonist’s Standards</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                <!-- Card 1: Unified Playbook & Perfection Habit -->
+                <div class="glass-card-highlight rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-serif text-lg font-semibold text-ivory">1. Unified Playbook &amp; "Perfection as a Habit"</h3>
+                        <span class="text-[11px] font-mono text-brasslight">FOH • Kitchen • Bar</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        Expanding the <strong class="text-ivory">Protagonist Bar Bible</strong> venue-wide and leading by action—where aiming for exactness turns high standards into automatic muscle memory across every shift.
+                    </p>
+                </div>
+
+                <!-- Card 2: "Train Everyone Into One" -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-serif text-lg font-semibold text-ivory">2. "Train Everyone Into One" Resilience</h3>
+                        <span class="text-[11px] font-mono text-brass">Cross-Upskilling</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        Cross-training FOH and Bar on floor flow, recipes, and menu knowledge so if <strong class="text-ivory">one leg is impaired or slammed</strong>, another fills in seamlessly with zero drop in standards.
+                    </p>
+                </div>
+
+                <!-- Card 3: Supplier Brand Partnerships -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-serif text-lg font-semibold text-ivory">3. Supplier Relationships &amp; Brand Exposure</h3>
+                        <span class="text-[11px] font-mono text-brass">Co-Marketing</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        Building strong standing with key suppliers to unlock <strong class="text-ivory">brand backing, co-funded events, masterclasses, and external marketing exposure</strong> for Protagonist.
+                    </p>
+                </div>
+
+                <!-- Card 4: Philippine National Map -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-serif text-lg font-semibold text-ivory">4. Putting Protagonist on the PH Map</h3>
+                        <span class="text-[11px] font-mono text-brass">Competitions</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        Training and entering staff into <strong class="text-ivory">national cocktail competitions</strong> to sharpen guts, creativity, and communication while putting Protagonist on the map beyond Iloilo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-xs text-mutedivory flex items-center justify-between pt-2 border-t border-brass/15">
+                <span>Your Vision for Protagonist • Elevating Standards &amp; National Reach</span>
+                <span class="text-brass">Slide 04 / 10</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 5: YOUR VISION FOR PROTAGONIST — CONSISTENCY & GUEST EXPERIENCE
+        ========================================================== -->
+        <section class="slide w-full min-h-[72vh] rounded-2xl lounge-gradient border border-brass/30 p-6 sm:p-10 lg:p-12 flex-col justify-between" data-title="Your Vision: Consistency & Guest Experience" data-time="1.4 min" data-notes="Continuing Your Vision for Protagonist: to ensure consistency in service, food and beverage quality, and overall guest experience, we lock in non-negotiable Steps of Service, execute the 5:00 PM Golden Hour Flip, run pre-open and 5:00 PM shift dial-ins and straw-tests, and train all staff in natural menu storytelling and sales talking/upselling.">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brass">Your Vision for Protagonist • Part 2 of 2</span>
+                    <span class="text-xs text-mutedivory">Service, F&amp;B Quality &amp; Guest Experience</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">Ensuring Consistency in Service, F&amp;B Quality &amp; Guest Experience</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                <!-- Module 1 -->
+                <div class="glass-card-highlight rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-serif text-lg font-semibold text-ivory">1. Service Choreography &amp; Golden Hour Flip</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-brass/25 text-brasslight">Steps &amp; 5 PM Reset</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        <strong class="text-ivory">15-sec</strong> greeting, <strong class="text-ivory">&lt;60-sec</strong> seat anchor, <strong class="text-ivory">2-min / 2-sip</strong> check-back, POS seat numbers, <strong class="text-ivory">6-min</strong> ticket alerts, and the <strong class="text-ivory">5:00 PM Golden Hour Flip</strong> (lighting, music dB, station &amp; menu swap).
+                    </p>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-serif text-lg font-semibold text-ivory">2. F&amp;B Quality: Dial-Ins, Specs &amp; Straw-Tests</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-brass/15 text-brasslight">Open &amp; 5 PM</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        <strong class="text-ivory">100% jiggered specs</strong> (45 ml neat/rocks base), mandatory dial-ins <strong class="text-ivory">before open &amp; at 5:00 PM</strong>, straw-testing every build, and <strong class="text-ivory">7-day pre-launch certification</strong> for every 6-month menu shift.
+                    </p>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-serif text-lg font-semibold text-ivory">3. Sales Talking &amp; Natural Upselling</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-brass/15 text-brasslight">All-Staff Coaching</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedivory leading-relaxed mb-2">
+                        Training staff to use sensory storytelling and two-way food-and-drink pairing bridges—never robotic pressure:
+                    </p>
+                    <div class="p-2 rounded-lg bg-espresso/70 border border-brass/20 text-xs text-ivory/90 italic">
+                        “Silky, tropical, and crystal clear—aged rum washed with browned butter, balanced with roasted pineapple.”
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-serif text-lg font-semibold text-ivory">4. Transparent Communication &amp; Full Fluency</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-brass/15 text-brasslight">Zero Dilemmas</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        Radical transparency across FOH, Kitchen, and Bar—everyone knows <strong class="text-ivory">7 Signature Cocktails, 16 House Classics, 3 Zero-Proof builds</strong>, allergens, and 86'd items so every guest feels cared for.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-xs text-mutedivory flex items-center justify-between pt-2 border-t border-brass/15">
+                <span>Your Vision for Protagonist • Repeatable Craft From First Sip to Farewell</span>
+                <span class="text-brass">Slide 05 / 10</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 6: BUSINESS & OPERATIONAL MANAGEMENT — COSTS, INVENTORY, PURCHASING & WASTAGE
+        ========================================================== -->
+        <section class="slide w-full min-h-[72vh] rounded-2xl lounge-gradient border border-brass/30 p-6 sm:p-10 lg:p-12 flex-col justify-between" data-title="Business & Ops: Costs, Inventory, Purchasing & Wastage" data-time="1.3 min" data-notes="Moving to Business and Operational Management: to manage costs, inventory, purchasing, and wastage, we enforce an 18–20% beverage pour cost target, weekly inventory variance within ±1.5%, and BOH prep yields within ±3%. Purchasing is tied to par levels and supplier standing, while every spill or mistake is logged in the POS Waste Tab before dumping and kitchen trimmings are cross-utilized.">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brass">Business &amp; Operational Management • Part 1 of 3</span>
+                    <span class="text-xs text-mutedivory">Costs, Inventory, Purchasing &amp; Wastage</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">How I Manage Costs, Inventory, Purchasing &amp; Wastage</h2>
+            </div>
+
+            <!-- Top KPI Strip -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 mt-5">
+                <div class="glass-card-highlight rounded-xl p-4 text-center">
+                    <p class="text-xs uppercase tracking-wider text-mutedivory mb-1">Beverage Pour Cost</p>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-brasslight">18% – 20%</p>
+                    <p class="text-[11px] text-mutedivory mt-0.5">100% Jiggered &amp; Costed Specs</p>
+                </div>
+                <div class="glass-card-highlight rounded-xl p-4 text-center">
+                    <p class="text-xs uppercase tracking-wider text-mutedivory mb-1">Inventory Variance</p>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-brasslight">≤ ±1.5%</p>
+                    <p class="text-[11px] text-mutedivory mt-0.5">Weekly Count vs. POS Usage</p>
+                </div>
+                <div class="glass-card-highlight rounded-xl p-4 text-center">
+                    <p class="text-xs uppercase tracking-wider text-mutedivory mb-1">Prep Yield Accuracy</p>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-brasslight">≤ ±3.0%</p>
+                    <p class="text-[11px] text-mutedivory mt-0.5">Gram-Weighed BOH Batches</p>
+                </div>
+            </div>
+
+            <!-- Bottom 3 Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
+                <div class="glass-card rounded-xl p-5">
+                    <h3 class="font-serif text-lg font-semibold text-ivory mb-2">Inventory &amp; Purchasing</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        <li>• <strong class="text-ivory">Weekly Stock Audits:</strong> Reconciling physical counts against par levels, FIFO labels, and POS theoretical usage.</li>
+                        <li>• <strong class="text-ivory">Disciplined Purchasing:</strong> Ordering to pars and supplier terms to protect cash flow and brand backing.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-xl p-5">
+                    <h3 class="font-serif text-lg font-semibold text-ivory mb-2">Wastage &amp; COGS Control</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        <li>• <strong class="text-ivory">POS Waste Tab First:</strong> Every spill, mistaken build, or expired batch logged before dumping.</li>
+                        <li>• <strong class="text-ivory">Zero-Waste Loop:</strong> Turning citrus peels, herb stems &amp; trimmings into house syrups and cordials.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card-highlight rounded-xl p-5">
+                    <h3 class="font-serif text-lg font-semibold text-ivory mb-2">Menu Costing &amp; Yield</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        <li>• <strong class="text-ivory">Spec Gatekeeping:</strong> Every 6-month menu &amp; monthly Chapter build verified at ≤20% cost prior to launch.</li>
+                        <li>• <strong class="text-ivory">Batch Accountability:</strong> Gram-weighed BOH yields held within ±3%.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-xs text-mutedivory flex items-center justify-between pt-2 border-t border-brass/15">
+                <span>Business &amp; Operational Management • Tight Margins Through Daily Discipline</span>
+                <span class="text-brass">Slide 06 / 10</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 7: BUSINESS & OPERATIONAL MANAGEMENT — SALES, PRODUCTIVITY & DAILY SYSTEMS
+        ========================================================== -->
+        <section class="slide w-full min-h-[72vh] rounded-2xl lounge-gradient border border-brass/30 p-6 sm:p-10 lg:p-12 flex-col justify-between" data-title="Business & Ops: Sales, Productivity & Systems" data-time="1.4 min" data-notes="Continuing Business and Operational Management: I monitor nightly sales targets, staff productivity, and profitability through pre-shift revenue huddles, dynamic floor placement, and upselling coaching. For daily operational systems, I bring our connected Google Sheets Master Ops Hub (adapted from Boracay) where one entry updates linked trackers online, alongside structured 4-week event runways and 7-day pre-launch menu certification.">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brass">Business &amp; Operational Management • Parts 2 &amp; 3 of 3</span>
+                    <span class="text-xs text-mutedivory">Sales, Productivity &amp; Operational Systems</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">Monitoring Sales &amp; Productivity, and Systems for Daily Ops</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 my-5">
+                <!-- System 1: Linked Google Sheets -->
+                <div class="glass-card-highlight rounded-xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-brass/25 text-brasslight mb-3">Daily Ops System</span>
+                        <h3 class="font-serif text-lg font-semibold text-ivory mb-2">Connected Google Sheets Master Hub</h3>
+                        <p class="text-xs sm:text-sm text-mutedivory leading-relaxed mb-3">
+                            Adapted from proven Boracay templates: <strong class="text-ivory">encode in one master sheet</strong> and automatically update linked online files:
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-ivory">
+                            <li class="flex items-center gap-2"><span class="text-brass">→</span> Inventory, Pars &amp; Reorder Trackers</li>
+                            <li class="flex items-center gap-2"><span class="text-brass">→</span> Recipe Costing &amp; Prep Yield Sheets</li>
+                            <li class="flex items-center gap-2"><span class="text-brass">→</span> Daily Sales, Variance &amp; Profitability Log</li>
+                        </ul>
+                    </div>
+                    <p class="text-[11px] text-brasslight mt-4 pt-2 border-t border-brass/20">Single-source transparency for floor &amp; ownership</p>
+                </div>
+
+                <!-- System 2: Sales Targets & Productivity -->
+                <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-brass/15 text-brasslight mb-3">Sales &amp; Productivity</span>
+                        <h3 class="font-serif text-lg font-semibold text-ivory mb-2">Revenue Targets &amp; Labor Efficiency</h3>
+                        <p class="text-xs sm:text-sm text-mutedivory leading-relaxed mb-3">
+                            Tracking nightly targets, table/bar turn, and staff output through active floor management:
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-mutedivory">
+                            <li>• <strong class="text-ivory">Pre-Shift Targets:</strong> Clear nightly revenue &amp; pairing goals</li>
+                            <li>• <strong class="text-ivory">Dynamic Placement:</strong> Flexing floor positions to match traffic &amp; protect labor %</li>
+                            <li>• <strong class="text-ivory">Upsell Coaching:</strong> Lifting average check via natural pairing</li>
+                        </ul>
+                    </div>
+                    <p class="text-[11px] text-mutedivory mt-4 pt-2 border-t border-brass/20">Higher output without sacrificing service speed</p>
+                </div>
+
+                <!-- System 3: Event & Menu Timelines -->
+                <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-brass/15 text-brasslight mb-3">Events &amp; Menu Shifts</span>
+                        <h3 class="font-serif text-lg font-semibold text-ivory mb-2">Event Runway &amp; Menu Rollouts</h3>
+                        <p class="text-xs sm:text-sm text-mutedivory leading-relaxed mb-3">
+                            Proper lead time from planning to launch so nothing is rushed:
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-mutedivory">
+                            <li>• <strong class="text-ivory">4-Week Event Plan:</strong> Early promo push, brand support &amp; pre-bookings</li>
+                            <li>• <strong class="text-ivory">6-Month Menu Shifts:</strong> Spec, ≤20% COGS &amp; photo lock</li>
+                            <li>• <strong class="text-ivory">7-Day Pre-Launch:</strong> Full staff tasting &amp; certification</li>
+                        </ul>
+                    </div>
+                    <p class="text-[11px] text-mutedivory mt-4 pt-2 border-t border-brass/20">Predictable execution from concept to guest</p>
+                </div>
+            </div>
+
+            <div class="text-xs text-mutedivory flex items-center justify-between pt-2 border-t border-brass/15">
+                <span>Business &amp; Operational Management • Connected Data, Paced Labor &amp; Advance Planning</span>
+                <span class="text-brass">Slide 07 / 10</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 8: YOUR VISION & BRAND GROWTH — PUTTING PROTAGONIST ON THE NATIONAL MAP
+        ========================================================== -->
+        <section class="slide w-full min-h-[72vh] rounded-2xl lounge-gradient border border-brass/30 p-6 sm:p-10 lg:p-12 flex-col justify-between" data-title="Brand Vision: Putting Protagonist on the PH Map" data-time="1.2 min" data-notes="A core part of my vision for Protagonist is measuring long-term brand success by putting our name on the map of the Philippines—not just Iloilo. Drawing from my experience as a Monin VisMin Semi-Finalist, training and entering our team in national cocktail competitions builds guts, competitiveness, creativity, and sharp communication while earning national recognition and supplier-backed visibility for Protagonist.">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brass">Your Vision for Protagonist • National Brand Reach</span>
+                    <span class="text-xs text-mutedivory">From Iloilo City to the Philippines</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">Putting Protagonist on the National Map via Competitions</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+                <!-- Left: Competition Coaching Engine -->
+                <div class="glass-card-highlight rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-brass/25 text-brasslight mb-3">Skill &amp; Mindset Catalyst</span>
+                        <h3 class="font-serif text-xl font-semibold text-ivory mb-3">Training Staff for National Cocktail Competitions</h3>
+                        <p class="text-xs sm:text-sm text-mutedivory leading-relaxed mb-4">
+                            Coaching and backing Protagonist bartenders to compete in national cocktail championships—building capabilities that directly elevate daily floor performance:
+                        </p>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-lg bg-espresso/70 border border-brass/25">
+                                <p class="font-semibold text-brasslight mb-0.5">Guts &amp; Composure</p>
+                                <p class="text-mutedivory text-[11px]">Stage poise under pressure translates directly to peak-night service control.</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-espresso/70 border border-brass/25">
+                                <p class="font-semibold text-brasslight mb-0.5">Creativity &amp; Thought Process</p>
+                                <p class="text-mutedivory text-[11px]">Sharpens flavor balancing, local ingredient R&amp;D &amp; structured problem-solving.</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-espresso/70 border border-brass/25">
+                                <p class="font-semibold text-brasslight mb-0.5">Communication</p>
+                                <p class="text-mutedivory text-[11px]">Strengthens storytelling, pitching, and confident guest interaction.</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-espresso/70 border border-brass/25">
+                                <p class="font-semibold text-brasslight mb-0.5">Competitiveness</p>
+                                <p class="text-mutedivory text-[11px]">Fosters hunger for growth, craft pride, and team-wide excellence.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: National Brand Positioning -->
+                <div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-brass/15 text-brasslight mb-3">Brand &amp; Marketing Exposure</span>
+                        <h3 class="font-serif text-xl font-semibold text-ivory mb-3">Measuring Brand Success Across the Philippines</h3>
+                        <div class="space-y-3.5 text-xs sm:text-sm text-mutedivory leading-relaxed">
+                            <div class="p-3.5 rounded-lg bg-espresso/60 border border-brass/15">
+                                <p class="font-semibold text-ivory mb-1">1. National Recognition Beyond Iloilo</p>
+                                <p class="text-xs">Placing Protagonist on national finals, industry spotlights, and regional hospitality conversations across the Philippines.</p>
+                            </div>
+                            <div class="p-3.5 rounded-lg bg-espresso/60 border border-brass/15">
+                                <p class="font-semibold text-ivory mb-1">2. Supplier Backing &amp; Co-Marketing</p>
+                                <p class="text-xs">Strong brand standing unlocks brand-supported features, guest shifts, promos, and external marketing reach.</p>
+                            </div>
+                            <div class="p-3.5 rounded-lg bg-espresso/60 border border-brass/15">
+                                <p class="font-semibold text-ivory mb-1">3. Destination Lounge Reputation</p>
+                                <p class="text-xs">Attracting discerning local guests and traveling cocktail enthusiasts who seek out Protagonist for its craft and energy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-mutedivory flex items-center justify-between pt-2 border-t border-brass/15">
+                <span>Your Vision for Protagonist • Growing Our People &amp; Brand Together</span>
+                <span class="text-brass">Slide 08 / 10</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 9: YOUR FIRST 90 DAYS AS F&B MANAGER — PRIORITIES & IMPROVEMENTS
+        ========================================================== -->
+        <section class="slide w-full min-h-[72vh] rounded-2xl lounge-gradient border border-brass/30 p-6 sm:p-10 lg:p-12 flex-col justify-between" data-title="First 90 Days: Priorities & Improvements" data-time="1.2 min" data-notes="For Your First 90 Days as F&B Manager: my immediate priorities in Days 1 to 30 are auditing COGS, inventory, purchasing, and waste, launching daily transparent pre-shift huddles, deploying the connected Google Sheets Master Ops Hub, and standardizing the 5:00 PM Golden Hour Flip. In Days 31 to 60, I introduce the unified F&B Playbook, Sales Talking & Upselling training, cross-training ('Train Everyone Into One'), and the 3-Week Certification Path. In Days 61 to 90, I execute the 6-Month Menu Shift, advance-planned promotional events, and competition coaching.">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brass">Your First 90 Days • Priorities &amp; Improvements</span>
+                    <span class="text-xs text-mutedivory">30 / 60 / 90 Execution Plan</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">Priorities &amp; Improvements Across Your First 90 Days</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 my-6">
+                <!-- Days 1-30 -->
+                <div class="glass-card rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-brass/25">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brass">Priority • Days 1–30</span>
+                            <h3 class="font-serif text-xl font-bold text-ivory">Audit &amp; Stabilize</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded text-xs font-medium bg-brass/15 text-brasslight">Baseline</span>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-brass font-bold">•</span><span>Audit COGS, stock pars, supplier terms &amp; POS waste logs across F&amp;B.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brass font-bold">•</span><span>Start daily pre-shift transparency huddles across FOH &amp; BOH.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brass font-bold">•</span><span>Roll out the <strong class="text-ivory">Connected Google Sheets Master Hub</strong>.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brass font-bold">•</span><span>Lock in <strong class="text-ivory">5:00 PM Golden Hour Flip</strong> &amp; shift dial-ins.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Days 31-60 -->
+                <div class="glass-card rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-brass/25">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brass">Improvement • Days 31–60</span>
+                            <h3 class="font-serif text-xl font-bold text-ivory">Train &amp; Upskill</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded text-xs font-medium bg-brass/15 text-brasslight">Capability</span>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-brass font-bold">•</span><span>Expand Bar Bible into a unified <strong class="text-ivory">F&amp;B Operations Playbook</strong>.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brass font-bold">•</span><span>Run <strong class="text-ivory">Sales Talking &amp; Upselling</strong> role-play coaching.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brass font-bold">•</span><span>Cross-train FOH &amp; Bar (<strong class="text-ivory">"Train Everyone Into One"</strong>).</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brass font-bold">•</span><span>Launch <strong class="text-ivory">3-Week Certification Path</strong> (90% written, 8/10 blind tasting, 3:30 practical).</span></li>
+                    </ul>
+                </div>
+
+                <!-- Days 61-90 -->
+                <div class="glass-card-highlight rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-brass/35">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brasslight">Scale • Days 61–90</span>
+                            <h3 class="font-serif text-xl font-bold text-ivory">Launch &amp; Elevate</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded text-xs font-medium bg-brass/25 text-brasslight">Momentum</span>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-mutedivory leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-brasslight font-bold">•</span><span>Execute <strong class="text-ivory">6-Month Menu Shift</strong> with 7-day pre-launch certification.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brasslight font-bold">•</span><span>Run <strong class="text-ivory">4-week advance-planned events</strong> with supplier brand support &amp; promos.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brasslight font-bold">•</span><span>Start <strong class="text-ivory">national cocktail competition coaching</strong> for staff.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brasslight font-bold">•</span><span>Present 90-day performance review against KPI targets.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-xs text-mutedivory flex items-center justify-between pt-2 border-t border-brass/15">
+                <span>Your First 90 Days • Immediate Stabilization to Brand Momentum</span>
+                <span class="text-brass">Slide 09 / 10</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 10: YOUR FIRST 90 DAYS — HOW I MEASURE SUCCESS
+        ========================================================== -->
+        <section class="slide w-full min-h-[72vh] rounded-2xl lounge-gradient border border-brass/30 p-6 sm:p-10 lg:p-12 flex-col justify-between" data-title="First 90 Days: How I Measure Success" data-time="0.8 min" data-notes="To answer how I measure success: I track four clear quadrants—Financial & Inventory (18–20% beverage pour cost, ≤±1.5% variance, stronger check averages via upselling), Operational Consistency (≤6-min ticket alerts, 100% open and 5:00 PM dial-ins, 7-day menu readiness), People & Culture (100% cross-training certification, zero station gaps, active competition entries), and Brand & Growth (national recognition across the Philippines, brand-supported events, repeat guests). Thank you, Mr. Magahum—I welcome your questions.">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brass">Your First 90 Days • Measuring Success</span>
+                    <span class="text-xs text-mutedivory">4-Quadrant KPI Scorecard</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">How I Measure Success Across Margins, Speed, People &amp; Brand</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+                <!-- Q1: Financial & Inventory -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="font-serif text-lg font-semibold text-brasslight">1. Financial &amp; Inventory</h3>
+                        <span class="text-[11px] font-mono text-mutedivory">Margin Protection</span>
+                    </div>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-mutedivory">
+                        <li class="flex justify-between border-b border-brass/10 pb-1"><span>Beverage COGS Target</span><strong class="text-ivory">18% – 20%</strong></li>
+                        <li class="flex justify-between border-b border-brass/10 pb-1"><span>Weekly Inventory Variance</span><strong class="text-ivory">≤ ±1.5%</strong></li>
+                        <li class="flex justify-between"><span>Average Guest Check</span><strong class="text-ivory">Higher via Upselling</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Q2: Operational Consistency -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="font-serif text-lg font-semibold text-brasslight">2. Operational Consistency</h3>
+                        <span class="text-[11px] font-mono text-mutedivory">Execution</span>
+                    </div>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-mutedivory">
+                        <li class="flex justify-between border-b border-brass/10 pb-1"><span>Ticket Alert Benchmark</span><strong class="text-ivory">≤ 6-Min Bar Pacing</strong></li>
+                        <li class="flex justify-between border-b border-brass/10 pb-1"><span>Shift Dial-In Compliance</span><strong class="text-ivory">100% (Open &amp; 5 PM)</strong></li>
+                        <li class="flex justify-between"><span>Menu Launch Readiness</span><strong class="text-ivory">7 Days Pre-Launch</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Q3: People & Culture -->
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="font-serif text-lg font-semibold text-brasslight">3. People &amp; Culture</h3>
+                        <span class="text-[11px] font-mono text-mutedivory">"Train Into One"</span>
+                    </div>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-mutedivory">
+                        <li class="flex justify-between border-b border-brass/10 pb-1"><span>Cross-Training Certification</span><strong class="text-ivory">100% (≥90% Score)</strong></li>
+                        <li class="flex justify-between border-b border-brass/10 pb-1"><span>Unfilled Floor / Station Gaps</span><strong class="text-ivory">Zero</strong></li>
+                        <li class="flex justify-between"><span>Staff Competition Entries</span><strong class="text-ivory">Active PH Roster</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Q4: Brand & Growth -->
+                <div class="glass-card-highlight rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="font-serif text-lg font-semibold text-brasslight">4. Brand &amp; Growth</h3>
+                        <span class="text-[11px] font-mono text-mutedivory">Philippine Map</span>
+                    </div>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-mutedivory">
+                        <li class="flex justify-between border-b border-brass/15 pb-1"><span>National F&amp;B Recognition</span><strong class="text-ivory">Podiums &amp; Press</strong></li>
+                        <li class="flex justify-between border-b border-brass/15 pb-1"><span>Brand-Sponsored Activations</span><strong class="text-ivory">Co-Funded Events</strong></li>
+                        <li class="flex justify-between"><span>Repeat Guest Growth</span><strong class="text-ivory">Rising Regular Base</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Closing Sign-off Bar -->
+            <div class="rounded-xl bg-espresso/85 border border-brass/35 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <p class="font-serif text-base sm:text-lg font-semibold text-ivory">Thank You, Mr. Magahum &amp; Ownership Team</p>
+                    <p class="text-xs text-mutedivory">Ready for Questions &amp; Operational Walkthrough</p>
+                </div>
+                <div class="sm:text-right text-xs">
+                    <p class="font-semibold text-brasslight">Denjie M. Nabuab • F&amp;B Manager Candidate</p>
+                    <p class="text-mutedivory">denjie.nabuab@gmail.com • 0976 418 1296</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Collapsible Speaker Notes & Timing Drawer -->
+    <aside id="speaker-drawer" class="hidden w-full max-w-7xl mx-auto px-4 sm:px-8 mb-3 z-20">
+        <div class="rounded-xl bg-charcoal/95 border border-brass/40 p-4 shadow-2xl">
+            <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brass">Speaker Cue &amp; Script</span>
+                    <span id="slide-timing-badge" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brass/20 text-brasslight">Target: 1.0 min</span>
+                </div>
+                <button onclick="toggleNotes()" class="text-xs text-mutedivory hover:text-ivory">Hide ✕</button>
+            </div>
+            <p id="speaker-notes-text" class="text-xs sm:text-sm text-ivory/90 leading-relaxed"></p>
+        </div>
+    </aside>
+
+    <!-- Bottom Navigation Controls -->
+    <footer id="bottom-controls" class="w-full px-4 sm:px-8 py-3 border-t border-brass/20 bg-espresso/95 backdrop-blur-md flex items-center justify-between z-30">
+        <button id="prev-btn" onclick="changeSlide(-1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-charcoal hover:bg-brass/20 disabled:opacity-35 disabled:pointer-events-none text-ivory border border-brass/30 transition flex items-center gap-2">
+            <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>Previous</span>
+        </button>
+
+        <!-- Slide Dot Indicators -->
+        <div id="dot-indicators" class="hidden md:flex items-center gap-2"></div>
+        <span id="mobile-slide-title" class="md:hidden text-xs text-mutedivory truncate max-w-[160px]">Title Slide</span>
+
+        <button id="next-btn" onclick="changeSlide(1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brass hover:bg-brasslight text-espresso transition flex items-center gap-2 shadow-lg shadow-brass/15">
+            <span>Next Slide</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </footer>
+
+    <!-- Quick Slide Jump Modal -->
+    <div id="jump-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="if(event.target===this) toggleJumpMenu()">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-brass/40 p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-brass/20">
+                <h3 class="font-serif text-lg font-semibold text-ivory">Jump to Slide (13-Min Deck)</h3>
+                <button onclick="toggleJumpMenu()" class="text-mutedivory hover:text-ivory text-sm">✕</button>
+            </div>
+            <div id="jump-list" class="space-y-1.5 max-h-[60vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Protagonist F&B Manager Presentation Controller
+         * Handles slide transitions, progress indicators, speaker notes,
+         * quick-jump modal, keyboard shortcuts, and touch swipe gestures.
+         */
+        let currentSlide = 0;
+        let notesVisible = false;
+
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+
+        const progressBar = document.getElementById('progress-bar');
+        const counterTop = document.getElementById('slide-counter-top');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const dotContainer = document.getElementById('dot-indicators');
+        const mobileTitle = document.getElementById('mobile-slide-title');
+        const speakerDrawer = document.getElementById('speaker-drawer');
+        const speakerNotesText = document.getElementById('speaker-notes-text');
+        const slideTimingBadge = document.getElementById('slide-timing-badge');
+        const notesToggleBtn = document.getElementById('notes-toggle-btn');
+        const jumpModal = document.getElementById('jump-modal');
+        const jumpList = document.getElementById('jump-list');
+
+        // Build dot indicators and quick-jump menu items
+        slides.forEach((slide, idx) => {
+            // Dot indicator button
+            const dot = document.createElement('button');
+            dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 bg-brass/30 hover:bg-brass/60';
+            dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+            dot.onclick = () => goToSlide(idx);
+            dotContainer.appendChild(dot);
+
+            // Jump List Item
+            const item = document.createElement('button');
+            const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+            const time = slide.getAttribute('data-time') || '';
+            const numLabel = String(idx + 1).padStart(2, '0');
+            item.className = 'w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-brass/15 text-sm flex items-center justify-between transition border border-transparent hover:border-brass/30';
+            item.innerHTML = `
+                <span class="text-ivory"><strong class="text-brass font-mono mr-2">${numLabel}</strong> ${title}</span>
+                <span class="text-xs font-mono text-mutedivory">${time}</span>
+            `;
+            item.onclick = () => {
+                goToSlide(idx);
+                toggleJumpMenu();
+            };
+            jumpList.appendChild(item);
+        });
+
+        function updateUI() {
+            slides.forEach((slide, idx) => {
+                if (idx === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update dots
+            const dots = dotContainer.querySelectorAll('button');
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.className = 'w-6 h-2.5 rounded-full transition-all duration-300 bg-brasslight';
+                } else {
+                    dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 bg-brass/30 hover:bg-brass/60';
+                }
+            });
+
+            // Progress & Counters
+            const pct = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${pct}%`;
+            const curStr = String(currentSlide + 1).padStart(2, '0');
+            const totStr = String(totalSlides).padStart(2, '0');
+            counterTop.textContent = `${curStr} / ${totStr}`;
+
+            // Button states
+            prevBtn.disabled = currentSlide === 0;
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.innerHTML = `<span>Restart Deck</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>`;
+            } else {
+                nextBtn.innerHTML = `<span>Next Slide</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+            }
+
+            // Speaker Notes & Mobile Title
+            const activeSlide = slides[currentSlide];
+            mobileTitle.textContent = activeSlide.getAttribute('data-title') || `Slide ${currentSlide + 1}`;
+            speakerNotesText.textContent = activeSlide.getAttribute('data-notes') || 'No speaker notes for this slide.';
+            slideTimingBadge.textContent = `Target: ${activeSlide.getAttribute('data-time') || '1.0 min'}`;
+        }
+
+        function changeSlide(direction) {
+            if (direction === 1 && currentSlide === totalSlides - 1) {
+                currentSlide = 0;
+            } else {
+                currentSlide = Math.max(0, Math.min(totalSlides - 1, currentSlide + direction));
+            }
+            updateUI();
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateUI();
+            }
+        }
+
+        function toggleNotes() {
+            notesVisible = !notesVisible;
+            if (notesVisible) {
+                speakerDrawer.classList.remove('hidden');
+                notesToggleBtn.classList.add('bg-brass', 'text-espresso');
+                notesToggleBtn.classList.remove('bg-brass/15', 'text-brasslight');
+            } else {
+                speakerDrawer.classList.add('hidden');
+                notesToggleBtn.classList.remove('bg-brass', 'text-espresso');
+                notesToggleBtn.classList.add('bg-brass/15', 'text-brasslight');
+            }
+        }
+
+        function toggleJumpMenu() {
+            jumpModal.classList.toggle('hidden');
+        }
+
+        // Keyboard navigation (Arrow keys, Space, 'N' for notes, 'Escape' for modals)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                changeSlide(-1);
+            } else if (e.key.toLowerCase() === 'n') {
+                toggleNotes();
+            } else if (e.key === 'Escape') {
+                jumpModal.classList.add('hidden');
+            }
+        });
+
+        // Touch swipe support for mobile/tablet presentation
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const deckContainer = document.getElementById('deck-container');
+
+        deckContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        deckContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeDistance = touchEndX - touchStartX;
+            if (swipeDistance < -50) {
+                changeSlide(1);
+            } else if (swipeDistance > 50) {
+                changeSlide(-1);
+            }
+        }, { passive: true });
+
+        // Initialize deck state on load
+        window.addEventListener('DOMContentLoaded', updateUI);
+        updateUI();
+    </script>
+</body>
+</html>
